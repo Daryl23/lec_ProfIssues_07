@@ -1,402 +1,623 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Responsibility Through IT</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+import React, { useState, useEffect } from 'react';
+import { Heart, Shield, Leaf, Users, Globe, TrendingUp, ChevronRight, ExternalLink, Filter, Search, ArrowRight, Lightbulb, Network } from 'lucide-react';
+
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('intro');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const categories = [
+    { id: 'all', name: 'All Projects', icon: Globe, color: 'bg-purple-500' },
+    { id: 'safety', name: 'Human Safety', icon: Shield, color: 'bg-blue-500', sdg: 'SDG 3' },
+    { id: 'environment', name: 'Environment', icon: Leaf, color: 'bg-green-500', sdg: 'SDG 13' },
+    { id: 'privacy', name: 'Digital Safety', icon: Shield, color: 'bg-red-500', sdg: 'SDG 16' },
+    { id: 'inclusion', name: 'Inclusivity', icon: Users, color: 'bg-orange-500', sdg: 'SDG 4, 10' },
+    { id: 'governance', name: 'Trust & Governance', icon: TrendingUp, color: 'bg-indigo-500', sdg: 'SDG 16' }
+  ];
+
+  const projects = [
+    {
+      id: 1,
+      category: 'safety',
+      title: 'E-BAR',
+      subtitle: 'Elderly Bodily Assistance Robot',
+      description: 'Mobile robot that aids sit-to-stand transitions, follows users, and deploys airbags to catch falls.',
+      location: 'MIT, USA',
+      year: '2025',
+      impact: 'Improves independent living and reduces injury risk for elderly',
+      link: 'https://news.mit.edu',
+      sdg: 'SDG 3: Good Health'
+    },
+    {
+      id: 2,
+      category: 'safety',
+      title: 'AI Fall Detection',
+      subtitle: 'Computer Vision Safety Systems',
+      description: 'Real-time fall detection and activity recognition in assisted-living environments using advanced AI models.',
+      location: 'Global',
+      year: '2024-2025',
+      impact: 'Increases early response times while raising important privacy considerations',
+      link: 'https://sciencedirect.com',
+      sdg: 'SDG 3: Good Health'
+    },
+    {
+      id: 3,
+      category: 'environment',
+      title: 'Bin-e',
+      subtitle: 'AI Contactless Smart Waste Bin',
+      description: 'Auto-sorting smart bin for public spaces that improves recycling streams and reduces contamination.',
+      location: 'Poland & Global',
+      year: '2020-ongoing',
+      impact: 'Increases recycling efficiency and reduces waste contamination',
+      link: 'https://waste360.com',
+      sdg: 'SDG 12: Responsible Consumption'
+    },
+    {
+      id: 4,
+      category: 'environment',
+      title: 'ETH Rare-Earth Recycling',
+      subtitle: 'E-Waste Recovery Technology',
+      description: 'New chemistry method enabling efficient recovery of rare-earths from lamps and e-waste.',
+      location: 'ETH Zurich, Switzerland',
+      year: '2024-2025',
+      impact: 'Reduces mining dependence and environmental impact',
+      link: 'https://ethz.ch',
+      sdg: 'SDG 12: Responsible Production'
+    },
+    {
+      id: 5,
+      category: 'environment',
+      title: 'Brickify',
+      subtitle: 'Plastic-to-Bricks Upcycling',
+      description: 'Converting plastic waste into durable building blocks for low-cost housing and pavements.',
+      location: 'Nigeria',
+      year: '2019-2024+',
+      impact: 'Tackles plastic pollution while addressing housing needs',
+      link: 'https://brickify.xyz',
+      sdg: 'SDG 11, 12: Sustainable Cities'
+    },
+    {
+      id: 6,
+      category: 'environment',
+      title: 'Dryad Silvanet',
+      subtitle: 'Ultra-Early Wildfire Detection',
+      description: 'Solar-powered IoT sensor network for minute-scale wildfire detection deployed globally.',
+      location: 'Global (US/Europe/Asia)',
+      year: '2024-2025',
+      impact: 'Lowers risk to communities and ecosystems through early warning',
+      link: 'https://dryad.net',
+      sdg: 'SDG 13, 15: Climate & Life on Land'
+    },
+    {
+      id: 7,
+      category: 'privacy',
+      title: 'UNESCO AI Ethics',
+      subtitle: 'Global AI Standards',
+      description: 'Global standard emphasizing human rights, transparency, and accountability in AI development.',
+      location: 'Global',
+      year: '2021-2024',
+      impact: 'Provides baseline for responsible IS/IT development worldwide',
+      link: 'https://unesco.org',
+      sdg: 'SDG 16: Peace & Justice'
+    },
+    {
+      id: 8,
+      category: 'privacy',
+      title: 'Deepfake Detection',
+      subtitle: 'AI-Generated Content Safety',
+      description: 'New detection tools protecting public figures and citizens from AI-generated impersonation.',
+      location: 'Industry Global',
+      year: '2024-2025',
+      impact: 'Protects digital safety and information integrity',
+      link: 'https://theverge.com',
+      sdg: 'SDG 16: Strong Institutions'
+    },
+    {
+      id: 9,
+      category: 'inclusion',
+      title: 'IMMERSE',
+      subtitle: 'VR Language Learning Platform',
+      description: 'VR + AI language immersion training increasing access for remote and underserved learners.',
+      location: 'Global',
+      year: '2024-2025',
+      impact: 'Expands access to quality education through immersive technology',
+      link: 'https://immerse.com',
+      sdg: 'SDG 4: Quality Education'
+    },
+    {
+      id: 10,
+      category: 'inclusion',
+      title: 'Microsoft Seeing AI',
+      subtitle: 'Accessibility for Blind Users',
+      description: 'App that narrates the environment for blind/low-vision users with generative AI features.',
+      location: 'Global',
+      year: '2023-2024',
+      impact: 'Expands accessibility and independence for visually impaired users',
+      link: 'https://microsoft.com/ai',
+      sdg: 'SDG 10: Reduced Inequalities'
+    },
+    {
+      id: 11,
+      category: 'governance',
+      title: 'Ethics Readiness Levels',
+      subtitle: 'Ethical Framework for Tech',
+      description: 'Framework linking Technology Readiness to Ethics Readiness for responsible development.',
+      location: 'Research (arXiv)',
+      year: '2025',
+      impact: 'Provides practical tool for aligning ethical review with tech maturity',
+      link: 'https://arxiv.org',
+      sdg: 'SDG 16: Accountable Institutions'
+    },
+    {
+      id: 12,
+      category: 'governance',
+      title: 'OECD Facts not Fakes',
+      subtitle: 'Tackling Disinformation',
+      description: 'Policy report detailing interventions to strengthen information integrity and platform transparency.',
+      location: 'International',
+      year: '2024',
+      impact: 'Addresses top global risk of misinformation through coordinated action',
+      link: 'https://oecd.org',
+      sdg: 'SDG 16: Peace & Justice'
+    },
+    {
+      id: 13,
+      category: 'environment',
+      title: 'Building Blocks',
+      subtitle: 'Blockchain Cash Transfers',
+      description: 'Blockchain-based digital ledger delivering cash transfers to refugees with reduced fees.',
+      location: 'Jordan, Bangladesh',
+      year: '2017-ongoing',
+      impact: 'Enables efficient cash assistance to vulnerable populations',
+      link: 'https://wfp.org',
+      sdg: 'SDG 1: No Poverty'
+    },
+    {
+      id: 14,
+      category: 'environment',
+      title: 'Smart Water Quality IoT',
+      subtitle: 'Real-time Water Monitoring',
+      description: 'Solar-powered sensors detecting unsafe water conditions in real-time for rural communities.',
+      location: 'Global',
+      year: '2024-2025',
+      impact: 'Ensures access to safe water and prevents waterborne disease',
+      link: 'https://mdpi.com',
+      sdg: 'SDG 6: Clean Water'
+    },
+    {
+      id: 15,
+      category: 'governance',
+      title: 'Urban Digital Twins',
+      subtitle: 'Disaster-Resilient Infrastructure',
+      description: 'Virtual city replicas integrated with AI to assess risks and plan infrastructure upgrades.',
+      location: 'Patras, Greece & Global',
+      year: '2024-2025',
+      impact: 'Strengthens infrastructure and fosters sustainable innovation',
+      link: 'https://sciencedirect.com',
+      sdg: 'SDG 9: Innovation & Infrastructure'
+    },
+    {
+      id: 16,
+      category: 'environment',
+      title: 'Greyparrot',
+      subtitle: 'AI Waste Analytics',
+      description: 'Computer vision analyzing waste streams to enable better sorting and recycling operations.',
+      location: 'UK',
+      year: '2024-2025',
+      impact: 'Reduces landfill and improves circular economy resource use',
+      link: 'https://relondon.gov.uk',
+      sdg: 'SDG 12: Responsible Consumption'
+    }
+  ];
+
+  const filteredProjects = projects.filter(project => {
+    const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
+    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         project.description.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  // Introduction Page
+  const IntroPage = () => (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)',
+            backgroundSize: '40px 40px'
+          }}
+        />
         
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-
-        .card-hover:hover {
-            transform: translateY(-4px);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 50;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.8);
-            backdrop-filter: blur(8px);
-        }
-
-        .modal.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .page {
-            display: none;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        body {
-            overflow-x: hidden;
-        }
-    </style>
-</head>
-<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
-
-    <!-- Introduction Page -->
-    <div id="introPage" class="page active">
-        <!-- Hero Section -->
-        <div class="relative overflow-hidden">
-            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center space-y-8">
+            <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+              Social Responsibility
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                Through IT Innovation
+              </span>
+            </h1>
             
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-                <div class="text-center space-y-8">
-                    <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight">
-                        Social Responsibility
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-                            Through IT Innovation
-                        </span>
-                    </h1>
-                    
-                    <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                        Understanding how technology shapes our collective future
-                    </p>
-                </div>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Understanding how technology shapes our collective future
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Core Concepts */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {/* Responsibility Section */}
+        <div className="bg-gradient-to-br from-blue-900/30 to-purple-900/30 backdrop-blur-sm border border-blue-400/30 rounded-2xl p-8 md:p-12 mb-8 hover:border-blue-400/50 transition-all">
+          <div className="flex items-start gap-4 mb-6">
+            <div className="p-3 bg-blue-500/20 rounded-lg">
+              <Lightbulb className="w-8 h-8 text-blue-300" />
             </div>
+            <div>
+              <h2 className="text-3xl font-bold text-white mb-2">What is Responsibility?</h2>
+              <p className="text-blue-200 text-lg">Breaking down the concept</p>
+            </div>
+          </div>
+          
+          <div className="space-y-6">
+            <div className="bg-black/20 rounded-xl p-6 border border-blue-400/20">
+              <h3 className="text-2xl font-bold text-blue-300 mb-4">Response + Ability</h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="text-blue-400">01</span> Response
+                  </h4>
+                  <p className="text-gray-300 leading-relaxed">
+                    The way we react to situations, challenges, and opportunities. It's about acknowledging what's happening in our world and choosing how to engage with it.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
+                    <span className="text-blue-400">02</span> Ability
+                  </h4>
+                  <p className="text-gray-300 leading-relaxed">
+                    The capacity, skills, and resources we possess to make a difference. Through technology, we amplify our ability to create positive change at scale.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl p-6 border border-purple-400/20">
+              <h4 className="font-semibold text-white mb-3">In the IT Context</h4>
+              <p className="text-gray-300 leading-relaxed">
+                <span className="text-purple-300 font-medium">Responsibility in technology</span> means recognizing that every system we build, every algorithm we deploy, and every innovation we create has the <span className="text-blue-300 font-medium">ability to respond</span> to society's needs—and the power to shape human experiences, communities, and the environment.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Core Concepts -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <!-- Responsibility Section -->
-            <div class="bg-gradient-to-br from-blue-900/30 to-purple-900/30 backdrop-blur-sm border border-blue-400/30 rounded-2xl p-8 md:p-12 mb-8 hover:border-blue-400/50 transition-all">
-                <div class="flex items-start gap-4 mb-6">
-                    <div class="p-3 bg-blue-500/20 rounded-lg">
-                        <svg class="w-8 h-8 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-3xl font-bold text-white mb-2">What is Responsibility?</h2>
-                        <p class="text-blue-200 text-lg">Breaking down the concept</p>
-                    </div>
-                </div>
-                
-                <div class="space-y-6">
-                    <div class="bg-black/20 rounded-xl p-6 border border-blue-400/20">
-                        <h3 class="text-2xl font-bold text-blue-300 mb-4">Response + Ability</h3>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <h4 class="font-semibold text-white mb-2 flex items-center gap-2">
-                                    <span class="text-blue-400">01</span> Response
-                                </h4>
-                                <p class="text-gray-300 leading-relaxed">
-                                    The way we react to situations, challenges, and opportunities. It's about acknowledging what's happening in our world and choosing how to engage with it.
-                                </p>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white mb-2 flex items-center gap-2">
-                                    <span class="text-blue-400">02</span> Ability
-                                </h4>
-                                <p class="text-gray-300 leading-relaxed">
-                                    The capacity, skills, and resources we possess to make a difference. Through technology, we amplify our ability to create positive change at scale.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+        {/* Society Section */}
+        <div className="bg-gradient-to-br from-green-900/30 to-teal-900/30 backdrop-blur-sm border border-green-400/30 rounded-2xl p-8 md:p-12 hover:border-green-400/50 transition-all">
+          <div className="flex items-start gap-4 mb-6">
+            <div className="p-3 bg-green-500/20 rounded-lg">
+              <Network className="w-8 h-8 text-green-300" />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold text-white mb-2">Understanding Society</h2>
+              <p className="text-green-200 text-lg">A system of interconnected parts</p>
+            </div>
+          </div>
 
-                    <div class="bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl p-6 border border-purple-400/20">
-                        <h4 class="font-semibold text-white mb-3">In the IT Context</h4>
-                        <p class="text-gray-300 leading-relaxed">
-                            <span class="text-purple-300 font-medium">Responsibility in technology</span> means recognizing that every system we build, every algorithm we deploy, and every innovation we create has the <span class="text-blue-300 font-medium">ability to respond</span> to society's needs—and the power to shape human experiences, communities, and the environment.
-                        </p>
-                    </div>
+          <div className="space-y-6">
+            <div className="bg-black/20 rounded-xl p-6 border border-green-400/20">
+              <p className="text-gray-300 leading-relaxed mb-6">
+                Society is not just a collection of individuals—it's a <span className="text-green-300 font-medium">complex system</span> where different parts work together, influence each other, and create the fabric of our collective existence.
+              </p>
+
+              <div className="grid md:grid-cols-3 gap-4">
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">🏛️</div>
+                  <h4 className="font-semibold text-white mb-2">Institutions</h4>
+                  <p className="text-sm text-gray-300">Governments, schools, healthcare systems, legal frameworks</p>
                 </div>
+
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">👥</div>
+                  <h4 className="font-semibold text-white mb-2">Communities</h4>
+                  <p className="text-sm text-gray-300">Families, neighborhoods, organizations, cultural groups</p>
+                </div>
+
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">🌐</div>
+                  <h4 className="font-semibold text-white mb-2">Infrastructure</h4>
+                  <p className="text-sm text-gray-300">Technology, communication, transportation, resources</p>
+                </div>
+
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">🌍</div>
+                  <h4 className="font-semibold text-white mb-2">Environment</h4>
+                  <p className="text-sm text-gray-300">Natural resources, ecosystems, climate, sustainability</p>
+                </div>
+
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">💡</div>
+                  <h4 className="font-semibold text-white mb-2">Knowledge</h4>
+                  <p className="text-sm text-gray-300">Education, research, innovation, cultural heritage</p>
+                </div>
+
+                <div className="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
+                  <div className="text-2xl mb-2">⚖️</div>
+                  <h4 className="font-semibold text-white mb-2">Values & Ethics</h4>
+                  <p className="text-sm text-gray-300">Shared beliefs, norms, rights, responsibilities</p>
+                </div>
+              </div>
             </div>
 
-            <!-- Society Section -->
-            <div class="bg-gradient-to-br from-green-900/30 to-teal-900/30 backdrop-blur-sm border border-green-400/30 rounded-2xl p-8 md:p-12 hover:border-green-400/50 transition-all">
-                <div class="flex items-start gap-4 mb-6">
-                    <div class="p-3 bg-green-500/20 rounded-lg">
-                        <svg class="w-8 h-8 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-3xl font-bold text-white mb-2">Understanding Society</h2>
-                        <p class="text-green-200 text-lg">A system of interconnected parts</p>
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <div class="bg-black/20 rounded-xl p-6 border border-green-400/20">
-                        <p class="text-gray-300 leading-relaxed mb-6">
-                            Society is not just a collection of individuals—it's a <span class="text-green-300 font-medium">complex system</span> where different parts work together, influence each other, and create the fabric of our collective existence.
-                        </p>
-
-                        <div class="grid md:grid-cols-3 gap-4">
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">🏛️</div>
-                                <h4 class="font-semibold text-white mb-2">Institutions</h4>
-                                <p class="text-sm text-gray-300">Governments, schools, healthcare systems, legal frameworks</p>
-                            </div>
-
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">👥</div>
-                                <h4 class="font-semibold text-white mb-2">Communities</h4>
-                                <p class="text-sm text-gray-300">Families, neighborhoods, organizations, cultural groups</p>
-                            </div>
-
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">🌐</div>
-                                <h4 class="font-semibold text-white mb-2">Infrastructure</h4>
-                                <p class="text-sm text-gray-300">Technology, communication, transportation, resources</p>
-                            </div>
-
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">🌍</div>
-                                <h4 class="font-semibold text-white mb-2">Environment</h4>
-                                <p class="text-sm text-gray-300">Natural resources, ecosystems, climate, sustainability</p>
-                            </div>
-
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">💡</div>
-                                <h4 class="font-semibold text-white mb-2">Knowledge</h4>
-                                <p class="text-sm text-gray-300">Education, research, innovation, cultural heritage</p>
-                            </div>
-
-                            <div class="bg-green-500/10 rounded-lg p-4 border border-green-400/20">
-                                <div class="text-2xl mb-2">⚖️</div>
-                                <h4 class="font-semibold text-white mb-2">Values & Ethics</h4>
-                                <p class="text-sm text-gray-300">Shared beliefs, norms, rights, responsibilities</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-gradient-to-r from-green-500/10 to-teal-500/10 rounded-xl p-6 border border-teal-400/20">
-                        <h4 class="font-semibold text-white mb-3">The Interconnected System</h4>
-                        <p class="text-gray-300 leading-relaxed mb-4">
-                            Each part of society influences and depends on the others. Technology doesn't exist in isolation—it touches every component of our social system.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
-                                Interdependence
-                            </span>
-                            <span class="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
-                                Feedback Loops
-                            </span>
-                            <span class="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
-                                Ripple Effects
-                            </span>
-                            <span class="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
-                                Collective Impact
-                            </span>
-                        </div>
-                    </div>
-                </div>
+            <div className="bg-gradient-to-r from-green-500/10 to-teal-500/10 rounded-xl p-6 border border-teal-400/20">
+              <h4 className="font-semibold text-white mb-3">The Interconnected System</h4>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                Each part of society influences and depends on the others. Technology doesn't exist in isolation—it touches every component of our social system.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
+                  Interdependence
+                </span>
+                <span className="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
+                  Feedback Loops
+                </span>
+                <span className="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
+                  Ripple Effects
+                </span>
+                <span className="text-xs px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full border border-teal-400/30">
+                  Collective Impact
+                </span>
+              </div>
             </div>
-
-            <!-- Connection Section -->
-            <div class="mt-8 bg-gradient-to-br from-purple-900/30 to-pink-900/30 backdrop-blur-sm border border-purple-400/30 rounded-2xl p-8 md:p-12">
-                <h2 class="text-3xl font-bold text-white mb-6 text-center">Bringing It Together</h2>
-                <div class="space-y-4">
-                    <p class="text-gray-300 leading-relaxed text-lg">
-                        <span class="text-purple-300 font-semibold">Social Responsibility through IT</span> means using our <span class="text-blue-300 font-medium">ability to respond</span> through technology to address challenges across <span class="text-green-300 font-medium">all parts of society's system</span>—from protecting vulnerable individuals to preserving our environment, from ensuring digital safety to fostering inclusive opportunities.
-                    </p>
-                    <p class="text-gray-300 leading-relaxed">
-                        The projects you'll explore demonstrate how technology professionals exercise responsibility by creating solutions that strengthen the social fabric, protect human dignity, preserve our planet, and build a more equitable future.
-                    </p>
-                </div>
-            </div>
-
-            <!-- CTA Button -->
-            <div class="mt-12 text-center">
-                <button onclick="showProjects()" class="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl font-semibold text-lg transition-all shadow-lg hover:shadow-purple-500/50 hover:scale-105">
-                    Explore Real-World Examples
-                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-            </div>
+          </div>
         </div>
+
+        {/* Connection Section */}
+        <div className="mt-8 bg-gradient-to-br from-purple-900/30 to-pink-900/30 backdrop-blur-sm border border-purple-400/30 rounded-2xl p-8 md:p-12">
+          <h2 className="text-3xl font-bold text-white mb-6 text-center">Bringing It Together</h2>
+          <div className="space-y-4">
+            <p className="text-gray-300 leading-relaxed text-lg">
+              <span className="text-purple-300 font-semibold">Social Responsibility through IT</span> means using our <span className="text-blue-300 font-medium">ability to respond</span> through technology to address challenges across <span className="text-green-300 font-medium">all parts of society's system</span>—from protecting vulnerable individuals to preserving our environment, from ensuring digital safety to fostering inclusive opportunities.
+            </p>
+            <p className="text-gray-300 leading-relaxed">
+              The projects you'll explore demonstrate how technology professionals exercise responsibility by creating solutions that strengthen the social fabric, protect human dignity, preserve our planet, and build a more equitable future.
+            </p>
+          </div>
+        </div>
+
+        {/* CTA Button */}
+        <div className="mt-12 text-center">
+          <button
+            onClick={() => setCurrentPage('projects')}
+            className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl font-semibold text-lg transition-all shadow-lg hover:shadow-purple-500/50 hover:scale-105"
+          >
+            Explore Real-World Examples
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+      </div>
     </div>
+  );
 
-    <!-- Projects Page -->
-    <div id="projectsPage" class="page">
-        <!-- Header -->
-        <div class="bg-black/30 backdrop-blur-sm border-b border-white/10 sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-                <div class="flex items-center justify-between">
-                    <button onclick="showIntro()" class="flex items-center gap-2 text-purple-300 hover:text-purple-200 transition-colors">
-                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                        <span>Back to Introduction</span>
-                    </button>
-                    <h1 class="text-2xl font-bold text-white">Innovation Showcase</h1>
-                    <div class="w-32"></div>
-                </div>
-            </div>
+  // Projects Page
+  const ProjectsPage = () => (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      {/* Header */}
+      <div className="bg-black/30 backdrop-blur-sm border-b border-white/10 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between">
+            <button
+              onClick={() => setCurrentPage('intro')}
+              className="flex items-center gap-2 text-purple-300 hover:text-purple-200 transition-colors"
+            >
+              <ChevronRight className="w-5 h-5 rotate-180" />
+              <span>Back to Introduction</span>
+            </button>
+            <h1 className="text-2xl font-bold text-white">Innovation Showcase</h1>
+            <div className="w-32"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Search and Filter Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div className="relative w-full md:w-96">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Search projects..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 backdrop-blur-sm"
+            />
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <Filter className="w-5 h-5 text-gray-400" />
+            <span className="text-gray-300 text-sm">Filter:</span>
+          </div>
         </div>
 
-        <!-- Search and Filter Section -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
-                <div class="relative w-full md:w-96">
-                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search projects..."
-                        oninput="filterProjects()"
-                        class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 backdrop-blur-sm"
-                    />
-                </div>
-                
-                <div class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
-                    </svg>
-                    <span class="text-gray-300 text-sm">Filter:</span>
-                </div>
-            </div>
+        {/* Category Pills */}
+        <div className="flex flex-wrap gap-3 mt-6">
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 ${
+                  selectedCategory === cat.id
+                    ? `${cat.color} text-white shadow-lg scale-105`
+                    : 'bg-white/10 text-gray-300 hover:bg-white/20'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="font-medium">{cat.name}</span>
+                {cat.sdg && selectedCategory === cat.id && (
+                  <span className="text-xs bg-black/20 px-2 py-0.5 rounded-full">{cat.sdg}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-            <!-- Category Pills -->
-            <div class="flex flex-wrap gap-3 mt-6" id="categoryFilters">
-                <button onclick="filterCategory('all')" class="category-btn active flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-purple-500 text-white shadow-lg scale-105" data-category="all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                    </svg>
-                    <span class="font-medium">All Projects</span>
-                </button>
-                <button onclick="filterCategory('safety')" class="category-btn flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-white/10 text-gray-300 hover:bg-white/20" data-category="safety">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
-                    <span class="font-medium">Human Safety</span>
-                </button>
-                <button onclick="filterCategory('environment')" class="category-btn flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-white/10 text-gray-300 hover:bg-white/20" data-category="environment">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                    </svg>
-                    <span class="font-medium">Environment</span>
-                </button>
-                <button onclick="filterCategory('privacy')" class="category-btn flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-white/10 text-gray-300 hover:bg-white/20" data-category="privacy">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                    </svg>
-                    <span class="font-medium">Digital Safety</span>
-                </button>
-                <button onclick="filterCategory('inclusion')" class="category-btn flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-white/10 text-gray-300 hover:bg-white/20" data-category="inclusion">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                    <span class="font-medium">Inclusivity</span>
-                </button>
-                <button onclick="filterCategory('governance')" class="category-btn flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 bg-white/10 text-gray-300 hover:bg-white/20" data-category="governance">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-                    </svg>
-                    <span class="font-medium">Trust & Governance</span>
-                </button>
+      {/* Projects Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, idx) => (
+            <div
+              key={project.id}
+              className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:border-purple-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/20 hover:-translate-y-1 cursor-pointer"
+              onClick={() => setSelectedProject(project)}
+              style={{ animationDelay: `${idx * 50}ms` }}
+            >
+              <div className={`h-2 ${categories.find(c => c.id === project.category)?.color || 'bg-gray-500'}`} />
+              
+              <div className="p-6 space-y-4">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-purple-300 mt-1">{project.subtitle}</p>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
+                </div>
+
+                <p className="text-gray-300 text-sm leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <span className="text-xs px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full border border-blue-400/30">
+                    {project.location}
+                  </span>
+                  <span className="text-xs px-3 py-1 bg-green-500/20 text-green-300 rounded-full border border-green-400/30">
+                    {project.year}
+                  </span>
+                </div>
+
+                <div className="pt-3 border-t border-white/10">
+                  <p className="text-xs text-gray-400 mb-2">Impact:</p>
+                  <p className="text-sm text-purple-200">{project.impact}</p>
+                </div>
+
+                <div className="pt-2">
+                  <span className="inline-flex items-center text-xs font-medium text-orange-300 bg-orange-500/20 px-2 py-1 rounded-full border border-orange-400/30">
+                    {project.sdg}
+                  </span>
+                </div>
+              </div>
             </div>
+          ))}
         </div>
 
-        <!-- Projects Grid -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            <div id="noResults" class="text-center py-20 hidden">
-                <svg class="w-16 h-16 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                </svg>
-                <p class="text-gray-400 text-lg">No projects found matching your criteria</p>
-            </div>
-        </div>
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-20">
+            <Globe className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+            <p className="text-gray-400 text-lg">No projects found matching your criteria</p>
+          </div>
+        )}
+      </div>
     </div>
+  );
 
-    <!-- Project Modal -->
-    <div id="projectModal" class="modal">
-        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-purple-500/30 shadow-2xl m-4" onclick="event.stopPropagation()">
-            <div id="modalColorBar" class="h-3 bg-purple-500"></div>
+  return (
+    <>
+      {currentPage === 'intro' ? <IntroPage /> : <ProjectsPage />}
+
+      {/* Project Modal */}
+      {selectedProject && (
+        <div 
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div 
+            className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-purple-500/30 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={`h-3 ${categories.find(c => c.id === selectedProject.category)?.color || 'bg-gray-500'}`} />
             
-            <div class="p-8 space-y-6">
-                <div>
-                    <h2 id="modalTitle" class="text-3xl font-bold text-white mb-2"></h2>
-                    <p id="modalSubtitle" class="text-lg text-purple-300"></p>
-                </div>
+            <div className="p-8 space-y-6">
+              <div>
+                <h2 className="text-3xl font-bold text-white mb-2">{selectedProject.title}</h2>
+                <p className="text-lg text-purple-300">{selectedProject.subtitle}</p>
+              </div>
 
-                <div id="modalBadges" class="flex flex-wrap gap-3"></div>
+              <div className="flex flex-wrap gap-3">
+                <span className="px-4 py-2 bg-blue-500/20 text-blue-300 rounded-lg border border-blue-400/30">
+                  📍 {selectedProject.location}
+                </span>
+                <span className="px-4 py-2 bg-green-500/20 text-green-300 rounded-lg border border-green-400/30">
+                  📅 {selectedProject.year}
+                </span>
+                <span className="px-4 py-2 bg-orange-500/20 text-orange-300 rounded-lg border border-orange-400/30">
+                  {selectedProject.sdg}
+                </span>
+              </div>
 
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Description</h3>
-                    <p id="modalDescription" class="text-gray-300 leading-relaxed"></p>
-                </div>
+              <div>
+                <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Description</h3>
+                <p className="text-gray-300 leading-relaxed">{selectedProject.description}</p>
+              </div>
 
-                <div>
-                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Impact</h3>
-                    <p id="modalImpact" class="text-purple-200 leading-relaxed"></p>
-                </div>
+              <div>
+                <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Impact</h3>
+                <p className="text-purple-200 leading-relaxed">{selectedProject.impact}</p>
+              </div>
 
-                <div class="flex gap-3 pt-4">
-                    <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors font-medium">
-                        Learn More
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                    <button onclick="closeModal()" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors font-medium">
-                        Close
-                    </button>
-                </div>
+              <div className="flex gap-3 pt-4">
+                <a
+                  href={selectedProject.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors font-medium"
+                >
+                  Learn More
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors font-medium"
+                >
+                  Close
+                </button>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      )}
 
-    <!-- Footer -->
-    <footer class="bg-black/30 backdrop-blur-sm border-t border-white/10 mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="text-center space-y-4">
-                <div class="flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
-                    </svg>
-                    <span class="text-white font-semibold">Technology for Global Good</span>
-                </div>
-                <p class="text-gray-400 text-sm">
-                    Showcasing innovations that align with UN Sustainable Development Goals
-                </p>
-                <p class="text-gray-500 text-xs">
-                    Data compiled from UNESCO, MIT, ETH Zurich, OECD, WEF, and leading research institutions (2024-2025)
-                </p>
+      {/* Footer */}
+      <footer className="bg-black/30 backdrop-blur-sm border-t border-white/10 mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-2">
+              <Heart className="w-5 h-5 text-purple-400" />
+              <span className="text-white font-semibold">Technology for Global Good</span>
             </div>
+            <p className="text-gray-400 text-sm">
+              Showcasing innovations that align with UN Sustainable Development Goals
+            </p>
+            <p className="text-gray-500 text-xs">
+              Data compiled from UNESCO, MIT, ETH Zurich, OECD, WEF, and leading research institutions (2024-2025)
+            </p>
+          </div>
         </div>
-    </footer>
+      </footer>
+    </>
+  );
+};
 
-    <script>
-        const projects = [
-            {
-                id: 1,
-                category: 'safety',
-                title: 'E-BAR',
-                subtitle: 'Elderly Bodily Assistance Robot',
-                description: 'Mobile robot that aids sit-to-stand transitions, follows users, and deploys airbags to catch falls.',
-                location: 'MIT, USA',
-                year: '2025',
-                impact: 'Improves independent living and reduces injury risk for elderly',
-                link: 'https://news.mit.edu',
-                sdg: 'SDG 3: Good Health',
-                color: 'bg-blue-500'
+export default App;
